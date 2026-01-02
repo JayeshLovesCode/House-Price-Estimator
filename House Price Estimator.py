@@ -16,7 +16,7 @@ if not os.path.exists(file_path):
 else:
     housing_data = pd.read_csv(file_path)
 
-    # We create an income category to ensure our split is balanced across wealth levels.
+    # created an income category to ensure our split is balanced across wealth levels.
     housing_data["income_category"] = pd.cut(housing_data["median_income"], 
                                         bins=[0., 1.5, 3.0, 4.5, 6., np.inf], 
                                         labels=[1, 2, 3, 4, 5])
@@ -31,7 +31,7 @@ else:
         X_train, X_test = X.iloc[train_index].copy(), X.iloc[test_index].copy()
         y_train, y_test = y.iloc[train_index].copy(), y.iloc[test_index].copy()
 
-    # We remove 'income_category' from our features so the model doesn't use it.
+    # removed 'income_category' from our features so the model doesn't use it.
     for set_ in (X_train, X_test):
         set_.drop("income_category", axis=1, inplace=True)
 
